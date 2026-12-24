@@ -1,0 +1,10 @@
+services:
+  localstack:
+    image: localstack/localstack:4.0
+    container_name: carestack-localstack
+    environment:
+      SERVICES: s3,iam,ec2,sts
+      DEFAULT_REGION: us-east-1
+      PERSISTENCE: "0"
+    ports:
+      - "4566:4566"
