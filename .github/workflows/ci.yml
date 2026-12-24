@@ -34,12 +34,14 @@ jobs:
       - name: Build image
         run: docker build -t carestack-api:${{ github.sha }} ./app
       - name: Scan image with Trivy
-        uses: aquasecurity/trivy-action@0.28.0
-        with:
-          image-ref: carestack-api:${{ github.sha }}
-          severity: HIGH,CRITICAL
-          exit-code: "0"
-          format: table
+        run: |
+          docker run --rm \
+            -v /var/run/docker.sock:/var/run/docker.sock \
+            aquasec/trivy:0.59.1 image \
+            --severity HIGH,CRITICAL \
+            --exit-code 0 \
+            --format table \
+            carestack-api:${{ github.sha }}
 
   terraform-validate-and-scan:
     name: Terraform Validate & Checkov Scan
